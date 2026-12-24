@@ -10,15 +10,15 @@ spring:
     password: 123456
   data:
     redis:
-      host: 127.0.0.1
-      port: 26379
-      password: marelight
+      host: 127.0.0.1 # 本地
+      port: 26379 # redis 端口
+      password: marelight # redis 密码
       lettuce:
         pool:
-          max-active: 10
-          max-idle: 10
-          min-idle: 1
-          time-between-eviction-runs: 10s
+          max-active: 10 # 连接池中最多能借出的连接数
+          max-idle: 10 # 连接池中最多保留的空闲连接
+          min-idle: 1 # 连接池中至少维持的空闲连接数
+          time-between-eviction-runs: 10s # 空闲连接回收线程跑一次的时间
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略空字段
     use-jackson2-defaults: true
