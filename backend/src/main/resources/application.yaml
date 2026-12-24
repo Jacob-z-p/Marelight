@@ -13,11 +13,11 @@ spring:
       host: 127.0.0.1 # 本地
       port: 26379 # redis 端口
       password: marelight # redis 密码
-      lettuce:
+      lettuce: # SpringBoot 的默认 Redis 客户端
         pool:
-          max-active: 10 # 连接池中最多能借出的连接数
-          max-idle: 10 # 连接池中最多保留的空闲连接
-          min-idle: 1 # 连接池中至少维持的空闲连接数
+          max-active: 10 # 连接池中最多能借出的连接数 => 如果同一时刻发现连接数达到了 max-active, 剩下的就要等待, 等连接归还之后才能抢
+          max-idle: 10 # 连接池中最多保留的空闲连接 => 如果空闲连接数超过 max-idle, 多余的就会关掉
+          min-idle: 1 # 连接池中至少维持的空闲连接数 => 在线程数范围内, 最少留 min-idle 条作为空闲线程
           time-between-eviction-runs: 10s # 空闲连接回收线程跑一次的时间
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略空字段
